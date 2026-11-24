@@ -1,8 +1,9 @@
 import cv2, numpy
 
 class Camera():
-    def __init__(self):
-        self.camera_index = 0 # default is usualy 0
+    def __init__(self, camera_index: int = 0):
+        self.camera_index = camera_index # default is usualy 0
+        self.capture = None
         self.is_open_value: bool = False
     
     def open(self):
