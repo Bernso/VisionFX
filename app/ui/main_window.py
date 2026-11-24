@@ -11,18 +11,26 @@ from PySide6.QtWidgets import (
 )
 
 class Section(QWidget):
-    def __init__(self, title, colour):
+    def __init__(self, title: str, colour: str = '#111111'):
         super().__init__()
         self.setStyleSheet(
-            f"background-color: {colour};"
-            "border: 1px solid #777;"
-            "padding: 0;"
-            "margin: 0;"
+            f"""
+            QWidget {{
+                background-color: {colour};
+                border-style: solid;
+                border-radius: 5px;
+                padding: 5px;
+                margin: 0;
+            }}
+
+            QPushButton:hover {{
+                background-color: #000000;
+            }}"""
         )
         
-        layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(title))
-        layout.addStretch()
+        self.content_layout = QVBoxLayout(self)
+        self.content_layout.addWidget(QLabel(title))
+        self.content_layout.addStretch()
         
 
 class MainWindow(QMainWindow):
@@ -32,7 +40,7 @@ class MainWindow(QMainWindow):
         
         self.setup_window()
         self.build_ui()
-        # later self.connect_signals()
+        self.connect_signals()
     
     
     def setup_window(self) -> None:
@@ -45,11 +53,26 @@ class MainWindow(QMainWindow):
         """Adds the content to the window"""
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
         
-        self.splitter.addWidget(Section("Settings", "#291d38"))
-        self.splitter.addWidget(Section("Camera Preview", '#bb86fc'))
-        self.splitter.addWidget(Section("Start/End", "#50396D"))
+        # Defined before assigned to splitter so we can add content to them
+        self.settings_section = Section("Settings")
+        self.camer_section = Section("Camera Preview")
+        self.start_section = Section("Start/End")
+
+        # Widgets inside of the sections
+        self.start_status_label = QLabel("Status: Stopped")
+        self.start_button = QPushButton("Start/Stop")
         
-        self.splitter.setSizes([300, 300, 300])
+        # Adding the widgets to the sections
+        self.start_section.content_layout.addWidget(self.start_status_label)
+        self.start_section.content_layout.addWidget(self.start_button)
+        
+        
+        # Defining their places in the 
+        self.splitter.addWidget(self.settings_section)
+        self.splitter.addWidget(self.camer_section)
+        self.splitter.addWidget(self.start_section)
+        
+        self.splitter.setSizes([400, 500, 200])
         self.setCentralWidget(self.splitter)
         
         
@@ -67,8 +90,13 @@ class MainWindow(QMainWindow):
         
     
     def connect_signals(self) -> None:
-        pass
+        self.start_button.clicked.connect(self.handle_start_button)
 
+    def handle_start_button(self) -> None:
+        """Logic for when the start button is clicked"""
+        current_text = self.start_status_label.text()
+        new_text = "Status: " + ("Running" if "Stopped" in current_text else "Stopped")
+        self.start_status_label.setText(new_text)
 
 
 if __name__ == '__main__':
