@@ -35,7 +35,6 @@ class Section(QWidget):
 
 class MainWindow(QMainWindow):
     def __init__(self):
-        """Makes sure everything is actually set up"""
         super().__init__()
         
         self.setup_window()
@@ -90,6 +89,7 @@ class MainWindow(QMainWindow):
         
     
     def connect_signals(self) -> None:
+        """Adds methods to the elements"""
         self.start_button.clicked.connect(self.handle_start_button)
 
     def handle_start_button(self) -> None:
