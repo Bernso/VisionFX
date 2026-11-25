@@ -1,6 +1,7 @@
 import cv2
 
 class Camera():
+    """Manages web cam connection and frame captures"""
     def __init__(self, camera_index: int = 0):
         self.camera_index = camera_index # default is usualy 0
         self.capture: cv2.VideoCapture | None = None
@@ -8,6 +9,9 @@ class Camera():
     
     def open(self) -> bool:
         """Connects to the selected webcam"""
+        if self.is_open():
+            self.release()
+            
         self.capture = cv2.VideoCapture(self.camera_index)
 
         if not self.is_open():
