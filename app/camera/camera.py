@@ -8,7 +8,7 @@ class Camera():
     
     
     def open(self) -> bool:
-        """Connects to the selected webcam"""
+        """Connects to the selected webcam, returns success"""
         if self.is_open():
             self.release()
             
