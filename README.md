@@ -1,5 +1,4 @@
-# This is going to be a big project
-## What it will entail
+## What's in this project
 - A user interface
 - Camera output capture
 - Visual effects for the camera
