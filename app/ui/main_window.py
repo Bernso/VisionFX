@@ -1,5 +1,6 @@
 import cv2
 from app.camera import Camera
+from app.processing import FrameProcessor
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import (
@@ -40,6 +41,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         
         self.camera: Camera = Camera()
+        self.frame_processor: FrameProcessor = FrameProcessor()
         self.timer: QTimer = QTimer(self, interval = 33) # 30fps -> frame every 33ms
         self.timer.timeout.connect(self.update_frame)
         
@@ -147,6 +149,8 @@ class MainWindow(QMainWindow):
         
         if frame is None:
             return
+        
+        frame = self.frame_processor.process_frame(frame)
         
         rgb_code = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         height, width, channels = rgb_code.shape

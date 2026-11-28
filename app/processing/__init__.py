@@ -1,0 +1,1 @@
+from app.processing.frame_processor import FrameProcessor
