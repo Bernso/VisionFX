@@ -1,5 +1,7 @@
+import cv2
 from app.camera import Camera
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import (
     QLabel, 
     QMainWindow,
@@ -76,7 +78,7 @@ class MainWindow(QMainWindow):
         # Camera Section widgets
         self.camera_element.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.camera_element.setMinimumSize(320, 240)
-        self.camera_section.content_layout.addWidget(self.camera_element, 1)
+        self.camera_section.content_layout.addWidget(self.camera_element, stretch = 1)
         
         
         # Sorting layout out
@@ -132,7 +134,7 @@ class MainWindow(QMainWindow):
             
             
     def stop_camera(self) -> None:
-        """Logc for stopping the camera"""
+        """Logic for stopping the camera"""
         self.timer.stop()
         self.camera.release()
         self.is_camera_running = False
@@ -141,7 +143,25 @@ class MainWindow(QMainWindow):
                 
     def update_frame(self) -> None:
         """Gets a frame, converts it and updates the interface"""
-        print("Timer running")
+        frame: cv2.typing.MatLike | None = self.camera.read_frame()
+        
+        if frame is None:
+            return
+        
+        rgb_code = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        height, width, channels = rgb_code.shape
+        
+        qimage = QImage(
+            rgb_code.data, 
+            width, 
+            height, 
+            rgb_code.strides[0],
+            QImage.Format.Format_RGB888
+        ).copy()
+        
+        self.camera_element.setPixmap(
+            QPixmap.fromImage(qimage)
+        )
 
 
 
