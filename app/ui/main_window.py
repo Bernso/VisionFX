@@ -78,7 +78,7 @@ class MainWindow(QMainWindow):
         # Camera Section widgets
         self.camera_element.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.camera_element.setMinimumSize(320, 240)
-        self.camera_section.content_layout.addWidget(self.camera_element, 1)
+        self.camera_section.content_layout.addWidget(self.camera_element, stretch = 1)
         
         
         # Sorting layout out
@@ -134,7 +134,7 @@ class MainWindow(QMainWindow):
             
             
     def stop_camera(self) -> None:
-        """Logc for stopping the camera"""
+        """Logic for stopping the camera"""
         self.timer.stop()
         self.camera.release()
         self.is_camera_running = False
