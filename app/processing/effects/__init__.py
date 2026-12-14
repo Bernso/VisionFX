@@ -1,0 +1,1 @@
+from app.processing.effects.base_effect import BaseEffect
